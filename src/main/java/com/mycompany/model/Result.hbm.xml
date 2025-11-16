@@ -1,0 +1,22 @@
+<?xml version = "1.0" encoding = "utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name = "com.mycompany.model.Result" table = "results">
+
+        <id name = "id" type = "long" column = "id">
+            <generator class = "identity"/>
+        </id>
+
+        <property name = "x" column = "x" type = "double" not-null="true"/>
+        <property name = "y" column = "y" type = "double" not-null="true"/>
+        <property name = "r" column = "r" type = "double" not-null="true"/>
+
+        <property name = "hitStatus" column = "is_hit" type = "boolean" not-null="true"/>
+        <property name = "attemptTime" column = "attempt_time" type = "java.time.LocalDateTime" not-null="true"/>
+        <property name = "executionTime" column = "execution_time_us" type = "long" not-null="true"/>
+
+    </class>
+</hibernate-mapping>

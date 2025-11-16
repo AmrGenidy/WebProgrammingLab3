@@ -1,0 +1,184 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: monospace;
+    background-color: #1e1e1e;
+    color: #f0f0f0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+#main-header {
+    padding: 1rem;
+    text-align: center;
+    background-color: #2a2a2a;
+    font-family: fantasy;
+    color: #00bcd4;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+    flex-grow: 1;
+    padding: 1rem;
+}
+.container > section {
+    padding: 1.5rem;
+    background-color: #2c2c2c;
+    border-radius: 8px;
+    flex-basis: 550px;
+    min-width: 350px;
+}
+form input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    background-color: #333;
+    border: 1px solid #555;
+    color: #f0f0f0;
+    border-radius: 4px;
+    margin: 0.5rem 0 1rem 0;
+}
+fieldset {
+    border: 1px solid #444;
+    padding: 10px;
+    margin-bottom: 1rem;
+}
+fieldset legend {
+    padding: 0 0.5rem;
+    color: #00bcd4;
+}
+fieldset div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: space-around;
+}
+#form-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.ui-button {
+    flex-grow: 1;
+    padding: 10px !important;
+    background-color: #00bcd4 !important;
+    color: #111 !important;
+    border: none !important;
+    cursor: pointer;
+    border-radius: 4px !important;
+    font-size: 1rem !important;
+    transition: background-color 0.2s;
+    font-family: monospace;
+}
+.ui-button:hover {
+    background-color: #0097a7 !important;
+}
+
+.ui-button[value="Reset"] {
+    background-color: #0097a7 !important;
+}
+.ui-button[value="Reset"]:hover {
+    background-color: #007985 !important;
+}
+
+.ui-message-error {
+    background-color: rgba(255, 82, 82, 0.1) !important;
+    color: #ff5252 !important;
+    border: 1px solid #ff5252 !important;
+    padding: 10px !important;
+    border-radius: 4px !important;
+    margin-top: 1rem !important;
+    text-align: center !important;
+    font-weight: bold;
+    display: block !important;
+    width: 100%;
+}
+.ui-message-error-detail {
+    color: #ff5252 !important;
+    font-weight: bold;
+}
+.ui-message-error .ui-message-error-icon {
+    display: none !important;
+}
+.ui-messages-error {
+    background-color: #2c2c2c !important;
+    color: #ff5252 !important;
+}
+
+#graph {
+    display: block;
+    margin: 0 auto 1rem;
+    background-color: #333;
+    border-radius: 4px;
+}
+.hit { color: #4CAF50; }
+.miss { color: #F44336; }
+.back-link {
+    text-align: center;
+    margin-top: 1rem;
+}
+.back-link a {
+    color: #00bcd4;
+}
+
+
+.r-link {
+    color: #f0f0f0;
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    border: 1px solid #555;
+    transition: all 0.2s;
+}
+.r-link:hover {
+    background-color: #444;
+}
+.r-link.r-link-selected {
+    color: #111 !important;
+    background-color: #00bcd4 !important;
+    font-weight: bold;
+    border-color: #00bcd4 !important;
+    box-shadow: 0 0 5px #00bcd4;
+}
+.results-section .ui-datatable {
+    font-size: 0.9rem;
+}
+
+.results-section .ui-datatable .ui-datatable-data tr,
+.results-section .ui-datatable .ui-datatable-data td {
+    background-color: #2c2c2c !important;
+    color: #f0f0f0;
+}
+
+.results-section .ui-datatable .ui-datatable-header,
+.results-section .ui-datatable thead th {
+    background-color: #2a2a2a !important;
+    color: #f0f0f0;
+}
+
+.results-section .ui-paginator {
+    background-color: #2c2c2c !important;
+    color: #f0f0f0 !important;
+    border: none !important;
+}
+
+.results-section .ui-paginator .ui-state-default {
+    background-color: #333 !important;
+    color: #f0f0f0 !important;
+    border: 1px solid #444 !important;
+}
+.results-section .ui-paginator .ui-state-active {
+    background-color: #00bcd4 !important;
+    color: #111 !important;
+}
+.results-section .ui-datatable td, .results-section .ui-datatable th {
+    border-color: #444 !important;
+}

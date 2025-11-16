@@ -1,0 +1,53 @@
+<ui:composition xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:c="http://xmlns.jcp.org/jsp/jstl/core">
+
+    <svg id="graph"
+         width="300" height="300"
+         style="cursor: crosshair; user-select:none;">
+        <defs>
+            <style type="text/css"><![CDATA[
+            .axis { stroke: #aaa; stroke-width: 1.5; }
+            .grid { stroke: #555; stroke-width: 0.5; }
+            .area-shape { fill: #00bcd4; opacity: 0.4; stroke: #0097a7; stroke-width: 1; }
+            .point-hit { fill: #4CAF50; stroke: #388E3C; stroke-width: 1.5; }
+            .point-miss { fill: #F44336; stroke: #D32F2F; stroke-width: 1.5; }
+            .label { font-size: 10px; fill: #ccc; font-family: monospace; }
+            ]]></style>
+        </defs>
+
+        <c:set var="rpx" value="#{dataBean.r * 30}" />
+        <c:set var="rHalfPx" value="#{dataBean.r * 15}" />
+        <c:set var="center" value="150" />
+
+        <g class="area-shape">
+            <rect x="#{center}" y="#{center - rpx}" width="#{rpx}" height="#{rpx}" />
+
+            <polygon points="#{center},#{center} #{center - rpx},#{center} #{center},#{center - rHalfPx}" />
+
+            <path d="M #{center},#{center}
+             L #{center+rpx},#{center}
+             A #{rpx},#{rpx} 0 0,1 #{center},#{center+rpx} Z" />
+        </g>
+
+        <line x1="0" y1="150" x2="300" y2="150" class="axis" />
+        <line x1="150" y1="300" x2="150" y2="0" class="axis" />
+        <text x="290" y="145" class="label">x</text>
+        <text x="155" y="15" class="label">y</text>
+
+        <text x="#{150 + rpx}" y="145" class="label">R</text>
+        <text x="#{150 + rHalfPx}" y="145" class="label">R/2</text>
+        <text x="#{150 - rHalfPx}" y="145" class="label">-R/2</text>
+        <text x="#{150 - rpx}" y="145" class="label">-R</text>
+
+        <text x="155" y="#{150 - rpx}" class="label">R</text>
+        <text x="155" y="#{150 - rHalfPx}" class="label">R/2</text>
+        <text x="155" y="#{150 + rHalfPx}" class="label">-R/2</text>
+        <text x="155" y="#{150 + rpx}" class="label">-R</text>
+
+        <ui:repeat var="result" value="#{dataBean.results}">
+            <circle cx="#{result.x * 30 + 150}" cy="#{150 - result.y * 30}" r="4" class="#{result.hitStatus ? 'point-hit' : 'point-miss'}" />
+        </ui:repeat>
+    </svg>
+</ui:composition>

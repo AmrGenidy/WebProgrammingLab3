@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>Web Lab 3 - Start Page</title>
+    <h:outputStylesheet name="css/style.css" />
+    <style type="text/css">
+        .start-container {
+            background: #2c2c2c;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+            margin: auto;
+        }
+        .header-info {
+            text-align: left;
+            margin-bottom: 25px;
+            line-height: 1.8;
+            background: #333;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #00bcd4;
+        }
+        .clock {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #f0f0f0;
+            margin: 20px 0;
+            padding: 10px;
+            border: 1px solid #00bcd4;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        .start-link a {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 25px;
+            background-color: #00bcd4;
+            color: #111;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .start-link a:hover {
+            background-color: #0097a7;
+        }
+    </style>
+</h:head>
+<h:body>
+    <header id="main-header">
+        <h1>JSF Application - Start Page</h1>
+    </header>
+
+    <div class="start-container">
+        <div class="header-info">
+            <p><strong>Student:</strong> Amr Ibrahim Genidy Mohamed</p>
+            <p><strong>Group:</strong> P3231</p>
+            <p><strong>Variant:</strong> 3888</p>
+        </div>
+
+        <div class="clock">
+            <h:outputText id="clockOutput" value="#{calendarBean.currentTimeString}" />
+
+            <h:form>
+                <p:poll interval="11" listener="#{calendarBean.updateTime}" update="clockOutput" />
+            </h:form>
+        </div>
+
+        <div class="start-link">
+            <h:link outcome="main" value="Go to Main Application Page"/>
+        </div>
+    </div>
+</h:body>
+</html>
